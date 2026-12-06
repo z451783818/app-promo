@@ -50,6 +50,14 @@
            padding:10px 22px; border-radius:999px; opacity:0; pointer-events:none; transition:.25s; }
   #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-M5XYM3JFC1"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-M5XYM3JFC1');
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -74,7 +82,7 @@
       <div><div class="code-label">我的专属邀请码 · 填写可免费获得体验会员</div><div class="code-value">AINSB</div></div>
       <button class="copy-btn" onclick="copyCode('AINSB')">复制</button>
     </div>
-    <a class="dl-btn" href="https://h5.zjxjun.cn/resource/share/invite.html?invite_code=AINSB&amp;random=1795856314756">前往下载新圈</a>
+    <a class="dl-btn" href="https://h5.zjxjun.cn/resource/share/invite.html?invite_code=AINSB&amp;random=1795856314756" onclick="if(window.gtag){gtag('event','download_click',{app_name:'xinqun',app_label:'新圈'});}">前往下载新圈</a>
   </div>
 
   <div class="card">
@@ -94,7 +102,7 @@
       <div><div class="code-label">我的专属邀请码 · 填写可免费获得体验会员</div><div class="code-value">cn4cee</div></div>
       <button class="copy-btn" onclick="copyCode('cn4cee')">复制</button>
     </div>
-    <a class="dl-btn" href="https://www.guangchenstar.cn/Share2/index.html?inviteCode=cn4cee&amp;pkgId=0">前往下载有月</a>
+    <a class="dl-btn" href="https://www.guangchenstar.cn/Share2/index.html?inviteCode=cn4cee&amp;pkgId=0" onclick="if(window.gtag){gtag('event','download_click',{app_name:'youyue',app_label:'有月'});}">前往下载有月</a>
   </div>
 
   <div class="steps">
@@ -111,6 +119,7 @@
 <div id="toast">邀请码已复制</div>
 <script>
 function copyCode(code){
+  if (window.gtag) { gtag('event','copy_invite_code',{app_name: code==='AINSB' ? 'xinqun' : 'youyue'}); }
   function done(){ var t=document.getElementById('toast'); t.textContent='邀请码 '+code+' 已复制';
     t.classList.add('show'); setTimeout(function(){t.classList.remove('show')},1800); }
   if (navigator.clipboard && window.isSecureContext) {
