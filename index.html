@@ -13,7 +13,7 @@
     background-image:radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212,175,55,.18), transparent),
                      radial-gradient(ellipse 60% 40% at 90% 110%, rgba(120,80,200,.12), transparent);
   }
-  .wrap { max-width:480px; margin:0 auto; padding:28px 18px 40px; }
+  .wrap { max-width:480px; margin:0 auto; padding:28px 18px 112px; }
   .badge { display:inline-block; font-size:12px; letter-spacing:2px; color:#d4af37;
            border:1px solid rgba(212,175,55,.45); border-radius:999px; padding:5px 14px; }
   h1 { font-size:30px; line-height:1.3; margin:18px 0 10px; font-weight:800; }
@@ -40,12 +40,31 @@
             font-size:17px; font-weight:800; letter-spacing:1px; border-radius:14px; text-decoration:none;
             box-shadow:0 6px 20px rgba(212,175,55,.25); }
   .dl-btn:active { transform:scale(.98); }
+  .sticky-bar { position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; gap:10px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(11,11,16,.94); border-top:1px solid rgba(212,175,55,.35); }
+  .sticky-bar button { flex:1; padding:10px 6px; border:none; border-radius:12px; cursor:pointer;
+    background:linear-gradient(90deg,#b8912a,#e8c95a,#b8912a); color:#1a1405; font-size:15px; font-weight:800; }
+  .sticky-bar button:active { transform:scale(.97); }
+  .sticky-bar button small { display:block; font-size:11px; font-weight:700; opacity:.72; margin-top:2px; }
+  .modal-mask { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.72); display:none; align-items:flex-end; justify-content:center; }
+  .modal-mask.show { display:flex; }
+  .modal { width:100%; max-width:480px; background:#17171f; border:1px solid rgba(212,175,55,.4);
+    border-radius:20px 20px 0 0; padding:22px 20px calc(18px + env(safe-area-inset-bottom)); }
+  .modal h3 { font-size:18px; margin-bottom:6px; }
+  .modal p { font-size:13px; color:#b9b2a4; line-height:1.65; }
+  .modal .go-btn { display:block; text-align:center; margin-top:14px; padding:14px;
+    background:linear-gradient(90deg,#b8912a,#e8c95a,#b8912a); color:#1a1405;
+    font-size:16px; font-weight:800; border-radius:12px; text-decoration:none; }
+  .modal .go-btn:active { transform:scale(.98); }
+  .modal .skip { display:block; width:100%; text-align:center; margin-top:8px; padding:8px;
+    font-size:13px; color:#8d8676; text-decoration:underline; background:none; border:none; cursor:pointer; }
   .steps { margin-top:28px; background:rgba(255,255,255,.03); border-radius:16px; padding:18px; }
   .steps h2 { font-size:16px; margin-bottom:10px; color:#f2ead8; }
   .steps ol { margin-left:18px; font-size:14px; line-height:2; color:#cfc8b8; }
   .steps b { color:#ffd968; }
   .foot { margin-top:26px; text-align:center; font-size:12px; line-height:1.8; color:#7d7769; }
-  #toast { position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(20px);
+  #toast { position:fixed; z-index:60; left:50%; bottom:34px; transform:translateX(-50%) translateY(20px);
            background:#d4af37; color:#1a1405; font-size:14px; font-weight:700;
            padding:10px 22px; border-radius:999px; opacity:0; pointer-events:none; transition:.25s; }
   #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
@@ -81,7 +100,7 @@ gtag('config', 'G-M5XYM3JFC1');
       <div><div class="code-label">我的专属邀请码 · 填写可免费获得体验会员</div><div class="code-value">AINSB</div></div>
       <button class="copy-btn" onclick="copyCode('AINSB')">复制</button>
     </div>
-    <a class="dl-btn" href="https://h5.zjxjun.cn/resource/share/invite.html?invite_code=AINSB&amp;random=1795856314756" onclick="if(window.gtag){gtag('event','download_click',{app_name:'xinqun',app_label:'新圈'});}">前往下载新圈</a>
+    <a class="dl-btn" href="https://h5.zjxjun.cn/resource/share/invite.html?invite_code=AINSB&amp;random=1795856314756" onclick="return openDl(event,'xinqun','新圈','AINSB',this.href)">下载新圈 · 免费领体验会员</a>
   </div>
 
   <div class="card">
@@ -101,19 +120,32 @@ gtag('config', 'G-M5XYM3JFC1');
       <div><div class="code-label">我的专属邀请码 · 填写可免费获得体验会员</div><div class="code-value">cn4cee</div></div>
       <button class="copy-btn" onclick="copyCode('cn4cee')">复制</button>
     </div>
-    <a class="dl-btn" href="https://www.guangchenstar.cn/Share2/index.html?inviteCode=cn4cee&amp;pkgId=0" onclick="if(window.gtag){gtag('event','download_click',{app_name:'youyue',app_label:'有月'});}">前往下载有月</a>
+    <a class="dl-btn" href="https://www.guangchenstar.cn/Share2/index.html?inviteCode=cn4cee&amp;pkgId=0" onclick="return openDl(event,'youyue','有月','cn4cee',this.href)">下载有月 · 免费领体验会员</a>
   </div>
 
   <div class="steps">
     <h2>怎么用（30 秒搞定）</h2>
     <ol>
-      <li>点上面任意一个<b>下载按钮</b>，进入官方下载页</li>
-      <li>下载安装后注册，通过链接进入的一般会<b>自动带邀请码</b>；手动注册就把邀请码填上，<b>填了可免费获得体验会员</b></li>
+      <li>点任意一个<b>下载按钮</b>，先弹出邀请码，点<b>复制</b>存好，再继续下载</li>
+      <li>下载安装后注册，把刚复制的邀请码填上，<b>免费获得体验会员</b>（自动带码的就不用填）</li>
       <li>完善资料，开始同城匹配</li>
     </ol>
   </div>
 
   <p class="foot">仅限 18 岁以上用户使用<br>理性交友，线下见面请注意个人信息与人身安全</p>
+</div>
+<div class="sticky-bar">
+  <button onclick="openDl(event,'xinqun','新圈','AINSB','https://h5.zjxjun.cn/resource/share/invite.html?invite_code=AINSB&amp;random=1795856314756')">下载新圈<small>免费领体验会员</small></button>
+  <button onclick="openDl(event,'youyue','有月','cn4cee','https://www.guangchenstar.cn/Share2/index.html?inviteCode=cn4cee&amp;pkgId=0')">下载有月<small>免费领体验会员</small></button>
+</div>
+<div class="modal-mask" id="dlModal" onclick="if(event.target===this)closeDl()">
+  <div class="modal">
+    <h3 id="mTitle">下载前先存好邀请码</h3>
+    <p>注册时填这个码，<b style="color:#ffd968">免费获得体验会员</b>。先复制，再去下载，装好注册时直接粘贴就行。</p>
+    <div class="code-row"><div><div class="code-label" id="mLabel">专属邀请码</div><div class="code-value" id="mCode">AINSB</div></div><button class="copy-btn" id="mCopy">复制</button></div>
+    <a class="go-btn" id="mGo" href="#">继续下载</a>
+    <button class="skip" id="mSkip">不用码，直接下载</button>
+  </div>
 </div>
 <div id="toast">邀请码已复制</div>
 <script>
@@ -132,6 +164,25 @@ function copyCode(code){
     document.body.removeChild(ta); done();
   }
 }
+var dlTarget={app:'',label:'',code:'',url:''};
+function openDl(e,app,label,code,url){
+  if(e) e.preventDefault();
+  dlTarget={app:app,label:label,code:code,url:url};
+  document.getElementById('mCode').textContent=code;
+  document.getElementById('mLabel').textContent=label+' · 专属邀请码';
+  document.getElementById('mTitle').textContent='下载'+label+'前，先存好邀请码';
+  document.getElementById('mGo').textContent='继续下载'+label;
+  document.getElementById('dlModal').classList.add('show');
+  return false;
+}
+function closeDl(){ document.getElementById('dlModal').classList.remove('show'); }
+function goDownload(){
+  if (window.gtag) { gtag('event','download_click',{app_name:dlTarget.app, app_label:dlTarget.label}); }
+  window.location.href=dlTarget.url;
+}
+document.getElementById('mCopy').addEventListener('click',function(){ copyCode(dlTarget.code); });
+document.getElementById('mGo').addEventListener('click',function(e){ e.preventDefault(); goDownload(); });
+document.getElementById('mSkip').addEventListener('click',function(){ goDownload(); });
 </script>
 </body>
 </html>
